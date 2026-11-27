@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الجوكر للعصائر الطبيعية | ELGOKAR</title>
+<meta name="description" content="الجوكر، الطعم اللي يقلب الموازين. عصائر وفواكه مجمدة للفنادق والكافيهات والمطاعم والقرى السياحية. توصيل داخل الإسكندرية وشحن للمحافظات.">
+<meta property="og:title" content="الجوكر للعصائر الطبيعية | ELGOKAR">
+<meta property="og:image" content="img/logo.png">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#06122b;--navy2:#0b1f4a;--blue:#1257c9;--orange:#ff8a00;--amber:#ffc21a;--green:#5cc43a;--ink:#fff;--mut:#b9c6e6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif;background:var(--navy);color:var(--ink);overflow-x:hidden;line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+/* nav */
+nav{position:fixed;top:0;inset-inline:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:10px 4%;background:linear-gradient(#06122bee,#06122b00);backdrop-filter:blur(6px)}
+nav img{height:46px}
+nav .cta{background:linear-gradient(90deg,var(--orange),var(--amber));color:#2a1500;font-weight:800;padding:9px 18px;border-radius:999px;font-size:14px;box-shadow:0 0 24px #ff8a0066}
+/* hero */
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:110px 0 60px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,#ff8a0055,#1257c933 45%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-52%);animation:pulse 6s ease-in-out infinite}
+.hero .logo{width:min(520px,78vw);margin:0 auto 10px;position:relative;filter:drop-shadow(0 30px 50px #000a) drop-shadow(0 0 40px #ff8a0066);animation:float 5s ease-in-out infinite}
+.eyebrow{letter-spacing:.35em;font-weight:800;color:var(--amber);font-size:clamp(13px,2.4vw,20px);direction:ltr}
+h1{font-size:clamp(30px,6vw,64px);font-weight:900;line-height:1.2;margin:10px 0;background:linear-gradient(90deg,#fff,#ffd36b 50%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 5s linear infinite}
+.hero p.sub{color:var(--mut);font-size:clamp(15px,2.2vw,20px);max-width:640px;margin:0 auto 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:800;font-size:16px;transition:.3s}
+.btn.p{background:linear-gradient(90deg,var(--orange),var(--amber));color:#2a1500;box-shadow:0 10px 40px #ff8a0077}
+.btn.p:hover{transform:translateY(-3px) scale(1.04)}
+.btn.s{border:2px solid #ffffff55;background:#ffffff10}
+.btn.s:hover{background:#ffffff25;transform:translateY(-3px)}
+.scroll{position:absolute;bottom:22px;left:50%;width:26px;height:42px;border:2px solid #fff8;border-radius:14px;transform:translateX(-50%)}
+.scroll:after{content:"";position:absolute;top:8px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--amber);animation:dot 1.6s infinite}
+/* marquee */
+.marq{overflow:hidden;background:linear-gradient(90deg,var(--orange),var(--amber));color:#2a1500;font-weight:900;font-size:clamp(18px,3vw,28px);transform:rotate(-1.2deg);margin:20px -2% 0;direction:ltr;box-shadow:0 10px 40px #0008}
+.marq div{display:flex;width:max-content;animation:mq 22s linear infinite;padding:12px 0}
+.marq span{padding:0 28px;white-space:nowrap}
+.marq span:nth-child(even){color:var(--navy2)}
+section{padding:90px 0;position:relative}
+h2{font-size:clamp(28px,4.5vw,46px);font-weight:900;margin-bottom:8px}
+h2 em{font-style:normal;color:var(--amber)}
+.lead{color:var(--mut);margin-bottom:40px;max-width:640px}
+/* products */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px;perspective:1200px}
+.card{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,#10306b,#081a3d);border:1px solid #ffffff22;box-shadow:0 30px 60px #0009;transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s}
+.card:hover{box-shadow:0 30px 80px #ff8a0055}
+.card img{width:100%;aspect-ratio:1/.76;object-fit:cover;transition:transform .6s}
+.card:hover img{transform:scale(1.08)}
+.card .info{padding:18px 20px 22px;position:relative}
+.card h3{font-size:22px;font-weight:900}
+.card h3 small{display:block;color:var(--mut);font-size:13px;font-weight:600;direction:ltr;text-align:right}
+.pr{display:flex;gap:10px;margin:12px 0}
+.pr div{flex:1;background:#ffffff14;border-radius:14px;padding:8px 10px;text-align:center;font-size:13px;color:var(--mut)}
+.pr b{display:block;font-size:22px;color:var(--amber)}
+.card .btn{width:100%;justify-content:center;padding:11px;font-size:15px}
+.special{margin-top:26px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:22px 26px;border-radius:24px;background:linear-gradient(90deg,#ff8a0033,#ffc21a22);border:1px solid #ffc21a55}
+.special b{font-size:22px;color:var(--amber)}
+/* frozen */
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
+.chip{padding:22px;border-radius:22px;text-align:center;background:linear-gradient(160deg,#0f4fb533,#ffffff0d);border:1px solid #ffffff25;transition:.3s}
+.chip:hover{transform:translateY(-8px) rotate(-1deg);border-color:var(--amber);box-shadow:0 20px 40px #ff8a0033}
+.chip .e{width:54px;height:54px;border-radius:50%;margin:0 auto 10px;box-shadow:inset -6px -8px 14px #0006,inset 6px 6px 12px #fff6,0 10px 24px #0008}
+.chip b{display:block;font-size:26px;color:var(--amber)}
+.chip span{color:var(--mut);font-size:13px}
+/* why */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.w{padding:26px;border-radius:24px;background:#ffffff0d;border:1px solid #ffffff1f;transition:.3s}
+.w:hover{background:#ffffff18;transform:translateY(-6px)}
+.w i{font-style:normal;font-weight:900;font-size:30px;display:block;margin-bottom:6px;color:var(--amber);direction:ltr;text-align:right}
+.w h4{font-size:19px;font-weight:800}
+.w p{color:var(--mut);font-size:14px}
+/* showcase */
+.show{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center}
+.show img{border-radius:28px;box-shadow:0 30px 70px #000a;width:100%}
+.show .par{overflow:hidden;border-radius:28px}
+.show .par img{height:520px;object-fit:cover;border-radius:0}
+@media(max-width:800px){.show{grid-template-columns:1fr}.show .par img{height:380px}}
+.del{margin-top:30px;padding:24px 28px;border-radius:24px;background:linear-gradient(90deg,#1257c966,#06122b);border:1px solid #ffffff22}
+/* contact */
+.contact{text-align:center;background:radial-gradient(ellipse at top,#1257c966,transparent 70%)}
+.contact .logo{width:min(280px,60vw);margin:0 auto 16px;animation:float 5s ease-in-out infinite;filter:drop-shadow(0 20px 30px #000a)}
+.soc{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:26px}
+.soc a{padding:13px 24px;border-radius:999px;font-weight:800;border:2px solid #ffffff44;background:#ffffff12;transition:.3s}
+.soc a:hover{background:linear-gradient(90deg,var(--orange),var(--amber));color:#2a1500;border-color:transparent;transform:translateY(-4px)}
+.num{font-size:clamp(28px,5vw,48px);font-weight:900;direction:ltr;color:var(--amber);margin:8px 0}
+footer{padding:26px 0 90px;text-align:center;color:var(--mut);font-size:13px;border-top:1px solid #ffffff1a}
+.wa{position:fixed;bottom:18px;left:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 0 0 0 #25d366aa;animation:ring 2s infinite}
+.wa svg{width:32px;height:32px;fill:#fff}
+.soc a.sb{display:flex;align-items:center;gap:12px;padding:8px 22px 8px 10px;color:#fff}
+.sb i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;box-shadow:0 6px 16px #0008;flex:none}
+.sb i svg{width:26px;height:26px}
+.soc a.sb:hover{background:#ffffff26;color:#fff;border-color:var(--amber)}
+nav .lk{margin-inline:auto 14px;display:flex;gap:18px;font-weight:700;font-size:14px}
+nav .lk a:hover{color:var(--amber)}
+@media(max-width:600px){nav .lk{display:none}}
+a.chip{display:block;color:inherit}
+html{scroll-behavior:smooth}
+.wa b{display:none}
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+.st .hero{min-height:860px}.st .rv{opacity:1;transform:none;transition:none}
+@keyframes float{50%{transform:translateY(-16px) rotate(-1deg)}}
+@keyframes pulse{50%{transform:translate(-50%,-52%) scale(1.12);opacity:.8}}
+@keyframes shine{to{background-position:-200% 0}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes dot{0%{opacity:0;transform:translateY(0)}50%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+@keyframes ring{70%{box-shadow:0 0 0 22px #25d36600}100%{box-shadow:0 0 0 0 #25d36600}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<nav><a href="#top"><img src="img/logo.png" alt="ELGOKAR"></a><div class="lk"><a href="#products">الأصناف</a><a href="#why">ليه الجوكر</a><a href="#contact">تواصل</a></div><a class="cta" href="https://wa.me/201063300982?text=%D8%A3%D9%87%D9%84%D8%A7%20%D8%A7%D9%84%D8%AC%D9%88%D9%83%D8%B1%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1">اطلب عرض سعر</a></nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <img class="logo" src="img/logo.png" alt="شعار ELGOKAR">
+    <div class="eyebrow">THE GAME CHANGER OF TASTE</div>
+    <h1>الطعم اللي يقلب الموازين</h1>
+    <p class="sub">عصائر وفواكه مجمدة للفنادق والكافيهات والمطاعم والقرى السياحية. بتتجهز في مصنعنا وتتوصل لحد مكانك.</p>
+    <div class="btns">
+      <a class="btn p" href="https://wa.me/201063300982?text=%D8%A3%D9%87%D9%84%D8%A7%20%D8%A7%D9%84%D8%AC%D9%88%D9%83%D8%B1%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%B9%D8%B5%D8%A7%D8%A6%D8%B1.">اطلب عرض سعر على واتساب</a>
+      <a class="btn s" href="#products">شوف الأصناف والأسعار</a>
+    </div>
+  </div>
+  <div class="scroll"></div>
+</header>
+
+<div class="marq"><div id="mq"></div></div>
+
+<main>
+<section id="products"><div class="wrap">
+  <h2 class="rv">أصناف <em>العصائر</em></h2>
+  <p class="lead rv">جالون 4 لتر وجالون 2 لتر، وفيه كمان زجاجات 250 مل. أسعار خاصة للكميات. الأسعار بالجنيه المصري.</p>
+  <div class="grid" id="grid"></div>
+  <div class="special rv"><div><b>مانجو اسبشيال</b><div style="color:var(--mut)">جالون 4 لتر 300 جنيه، جالون 2 لتر 200 جنيه</div></div>
+    <a class="btn p" href="https://wa.me/201063300982?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%85%D8%A7%D9%86%D8%AC%D9%88%20%D8%A7%D8%B3%D8%A8%D8%B4%D9%8A%D8%A7%D9%84">اسأل عن المانجو اسبشيال</a></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="rv">فواكه <em>مجمدة</em></h2>
+  <p class="lead rv">سعر الكيلو بالجنيه المصري.</p>
+  <div class="chips" id="chips"></div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2 class="rv">ليه <em>الجوكر</em>؟</h2><p class="lead rv"> </p>
+  <div class="why">
+    <div class="w rv"><i>01</i><h4>مصنع بيجهز ويعبي</h4><p>التجهيز والتعبئة والتخزين في مصنعنا.</p></div>
+    <div class="w rv"><i>02</i><h4>أصناف متنوعة</h4><p>عصائر جالون 4 لتر و2 لتر، زجاجات 250 مل، وفواكه مجمدة.</p></div>
+    <div class="w rv"><i>03</i><h4>توصيل بعربيات الجوكر</h4><p>داخل الإسكندرية، وشحن للمحافظات.</p></div>
+    <div class="w rv"><i>04</i><h4>أسعار خاصة للكميات</h4><p>للفنادق والكافيهات والمطاعم والقرى السياحية.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap show">
+  <div class="rv"><div class="par"><img id="px" src="img/storefront.jpg" alt="واجهة الجوكر وعربيات التوزيع"></div></div>
+  <div class="rv">
+    <h2>من المصنع <em>لحد عندك</em></h2>
+    <p class="lead">التعبئة والتخزين في المصنع، وعربيات التوزيع بتوصل لعملائنا.</p>
+    <div class="par"><img src="img/factory.jpg" alt="خط تعبئة العصير في المصنع" style="height:300px;object-fit:cover;width:100%;border-radius:24px"></div>
+  </div>
+</div>
+<div class="wrap"><div class="del rv"><h4 style="font-size:22px">التوصيل</h4><p style="color:var(--mut)">التوصيل داخل الإسكندرية. ممكن الشحن للمحافظات، وفي الكميات الكبيرة خارج المحافظة التوصيل لحد العميل.</p></div></div>
+</section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <img class="logo" src="img/logo.png" alt="ELGOKAR">
+  <h2 class="rv">كلمنا <em>دلوقتي</em></h2>
+  <div class="num"><a href="tel:+201063300982" style="color:inherit">01063300982</a></div>
+  <div class="btns"><a class="btn p" href="tel:+201063300982">اتصل بينا</a><a class="btn s" href="mailto:elgokar.juice@gmail.com">elgokar.juice@gmail.com</a></div>
+  <div class="soc"><a class="sb" href="https://www.facebook.com/profile.php?id=61597036556757" target="_blank" rel="noopener" aria-label="فيسبوك"><i style="background:#1877F2"><svg viewBox="0 0 24 24"><path fill="#fff" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></i><span>فيسبوك</span></a><a class="sb" href="https://www.instagram.com/elgokar.juice/" target="_blank" rel="noopener" aria-label="انستجرام"><i style="background:linear-gradient(45deg,#FEDA75,#FA7E1E 25%,#D62976 50%,#962FBF 75%,#4F5BD5)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="#fff" stroke="none"/></svg></i><span>انستجرام</span></a><a class="sb" href="https://www.tiktok.com/@elgokarjuice?lang=ar" target="_blank" rel="noopener" aria-label="تيك توك"><i style="background:#000"><svg viewBox="0 0 24 24"><path fill="#25F4EE" transform="translate(-1.1 -.8)" d="M19.6 7.9a4.8 4.8 0 0 1-3.8-4.3V3h-3.4v13.4a2.9 2.9 0 1 1-2-2.8V10a6.3 6.3 0 1 0 5.4 6.3V9.2a8.2 8.2 0 0 0 4.800 1.500V7.300z"/><path fill="#FE2C55" transform="translate(1.1 .8)" d="M19.6 7.9a4.8 4.8 0 0 1-3.8-4.3V3h-3.4v13.4a2.9 2.9 0 1 1-2-2.8V10a6.3 6.3 0 1 0 5.4 6.3V9.2a8.2 8.2 0 0 0 4.800 1.500V7.300z"/><path fill="#fff" d="M19.6 7.9a4.8 4.8 0 0 1-3.8-4.3V3h-3.4v13.4a2.9 2.9 0 1 1-2-2.8V10a6.3 6.3 0 1 0 5.4 6.3V9.2a8.2 8.2 0 0 0 4.800 1.500V7.300z"/></svg></i><span>تيك توك</span></a><a class="sb" href="https://wa.me/201063300982?text=%D8%A3%D9%87%D9%84%D8%A7%20%D8%A7%D9%84%D8%AC%D9%88%D9%83%D8%B1%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1." target="_blank" rel="noopener" aria-label="واتساب"><i style="background:#25D366"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.100-.7.300-.8.800-1 1.700-.6 2.900a9.400 9.400 0 0 0 4.200 4.400c1.500.6 2.100.7 2.900.6.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.1-1.200l-.5-.3z"/></svg></i><span>واتساب</span></a><a class="sb" href="mailto:elgokar.juice@gmail.com" aria-label="Gmail"><i style="background:#fff"><svg viewBox="0 0 24 24"><path fill="#EA4335" d="M2 6.5v11A1.500 1.500 0 0 0 3.500 19H6V9.300l6 4.500 6-4.500V19h2.500a1.500 1.500 0 0 0 1.500-1.500v-11c0-1.900-2.100-2.900-3.600-1.800L12 10 5.600 4.700C4.100 3.600 2 4.600 2 6.500z"/><path fill="#4285F4" d="M18 9.300V19h2.500a1.500 1.500 0 0 0 1.500-1.500V6.500z" opacity=".0"/><path fill="#34A853" d="M18 19h2.500a1.500 1.500 0 0 0 1.500-1.500V6.500L18 9.300z"/><path fill="#4285F4" d="M6 19H3.500A1.500 1.500 0 0 1 2 17.500V6.500l4 2.800z"/><path fill="#FBBC04" d="M18 5.100v4.200l4-2.800v-.0c0-1.900-2.100-2.900-3.600-1.800z"/></svg></i><span>Gmail</span></a></div>
+</div></section>
+</main>
+<footer><div class="wrap">ELGOKAR · THE GAME CHANGER OF TASTE · الطعم اللي يقلب الموازين</div></footer>
+<a class="wa" href="https://wa.me/201063300982" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.100-.7.300-.8.800-1 1.700-.6 2.900a9.400 9.400 0 0 0 4.200 4.400c1.500.6 2.100.7 2.900.6.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.1-1.200l-.5-.3z"/></svg></a>
+
+<script>
+var wa=function(t){return 'https://wa.me/201063300982?text='+encodeURIComponent(t)};
+var P=[{n:'عصير المانجو',e:'Mango juice',i:'mango',a:250,b:170},{n:'عصير الفراولة',e:'Strawberry juice',i:'strawberry',a:220,b:130},{n:'عصير الجوافة',e:'Guava juice',i:'guava',a:220,b:130},{n:'عصير البرتقال',e:'Orange juice',i:'orange',a:250,b:150}];
+document.getElementById('grid').innerHTML=P.map(function(p){return '<div class="card rv"><img src="img/'+p.i+'.jpg" alt="'+p.n+'"><div class="info"><h3>'+p.n+'<small>'+p.e+'</small></h3><div class="pr"><div>جالون 4 لتر<b>'+p.a+'</b>جنيه</div><div>جالون 2 لتر<b>'+p.b+'</b>جنيه</div></div><a class="btn p" href="'+wa('أهلا الجوكر، عايز أطلب '+p.n)+'">اطلب الآن</a></div></div>'}).join('');
+var F=[['#e8283c','فراولة',100],['#9ed36a','جوافة',100],['#ef4b5a','بطيخ',100],['#8a4b1e','بلح',100],['#b3122e','رمان',100],['#ffb81a','مانجو شرائح',200]];
+document.getElementById('chips').innerHTML=F.map(function(f){return '<a class="chip rv" href="'+wa('أهلا الجوكر، عايز أسأل عن '+f[1])+'"><div class="e" style="background:radial-gradient(circle at 35% 30%,#fff9,'+f[0]+' 55%)"></div><h4>'+f[1]+'</h4><b>'+f[2]+'</b><span>جنيه للكيلو</span></a>'}).join('');
+var m='';for(var k=0;k<2;k++)m+=['THE GAME CHANGER OF TASTE','ELGOKAR','الطعم اللي يقلب الموازين','FRESH JUICE','NATURAL'].map(function(t){return '<span>'+t+'</span>'}).join('')+'';
+document.getElementById('mq').innerHTML=m+m;
+var st=/[?&]static/.test(location.search);if(st)document.body.classList.add('st');
+if('IntersectionObserver' in window&&!st){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)})}else document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
+// 3D tilt
+document.addEventListener('mousemove',function(ev){document.querySelectorAll('.card').forEach(function(c){var r=c.getBoundingClientRect();if(ev.clientY<r.top-50||ev.clientY>r.bottom+50)return;var x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;if(Math.abs(x)<.8&&Math.abs(y)<.8)c.style.transform='rotateY('+(-x*14)+'deg) rotateX('+(y*14)+'deg) translateZ(10px)';else c.style.transform=''})});
+// parallax
+var px=document.getElementById('px');addEventListener('scroll',function(){var r=px.getBoundingClientRect();px.style.transform='translateY('+(r.top*-.06)+'px) scale(1.12)'},{passive:true});
+// floating juice bubbles
+(function(){var c=document.getElementById('fx'),x=c.getContext('2d'),W,H,bs=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+var cols=['255,138,0','255,194,26','92,196,58','18,87,201','255,80,80'];
+for(var i=0;i<38;i++)bs.push({x:Math.random()*W,y:Math.random()*H,r:3+Math.random()*12,v:.2+Math.random()*.7,d:Math.random()*6,c:cols[i%5]});
+function f(){x.clearRect(0,0,W,H);bs.forEach(function(b){b.y-=b.v;b.d+=.02;b.x+=Math.sin(b.d)*.5;if(b.y<-20){b.y=H+20;b.x=Math.random()*W}
+var g=x.createRadialGradient(b.x-b.r/3,b.y-b.r/3,1,b.x,b.y,b.r);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(.4,'rgba('+b.c+',.35)');g.addColorStop(1,'rgba('+b.c+',.05)');x.fillStyle=g;x.beginPath();x.arc(b.x,b.y,b.r,0,7);x.fill()});requestAnimationFrame(f)}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)f()})();
+</script>
+</body></html>
